@@ -1,0 +1,48 @@
+# OSX
+.DS_Store
+
+# Xcode
+ios/build/
+ios/Pods/
+ios/*.xcworkspace
+*.pbxuser
+*.mode1v3
+*.mode2v3
+*.perspectivev3
+xcuserdata
+*.xccheckout
+*.moved-aside
+DerivedData
+*.hmap
+*.ipa
+*.xcuserstate
+ios/.xcode.env.local
+
+# Android/IntelliJ
+android/build/
+android/app/build/
+android/.gradle/
+android/local.properties
+android/app/release/
+*.iml
+.idea
+
+# Node
+node_modules/
+npm-debug.log
+yarn-error.log
+
+# React Native / Metro / Expo
+.expo/
+.metro-health-check*
+*.jsbundle
+
+# Env
+.env
+.env.local
+
+# Testing
+coverage/
+
+# Logs
+*.log

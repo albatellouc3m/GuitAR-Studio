@@ -1,0 +1,26 @@
+FROM python:3.11-slim
+
+RUN apt-get update && apt-get install -y --no-install-recommends \
+        ffmpeg \
+        build-essential \
+        git \
+    && rm -rf /var/lib/apt/lists/*
+
+# Install uv
+COPY --from=ghcr.io/astral-sh/uv:latest /uv /uvx /bin/
+
+WORKDIR /app
+
+# Copy dependency files first for layer caching
+COPY pyproject.toml uv.lock* ./
+
+# Install runtime + audio dependencies (Python 3.11 required for tensorflow<2.15.1)
+RUN uv sync --no-dev --group audio --python 3.11
+
+# Copy application source
+COPY app/ ./app/
+COPY alembic/ ./alembic/
+COPY alembic.ini ./
+
+# Default command — overridden per service in docker-compose.yml
+CMD ["uv", "run", "celery", "-A", "app.celery_app.celery", "worker", "-Q", "heavy", "--concurrency=1", "--loglevel=info"]
